@@ -69,7 +69,7 @@ export default function AboutModal() {
                 PM10 is not measured directly, it is estimated from measured PM2.5 using a fixed ratio (1.8x), based on ranges reported in regional air quality studies, because no PM10 monitoring station in Kota Bandung provides usable ground-truth data.
               </li>
               <li>
-                10 grid cells with no available plantable land (0% non-built-up, non-water land cover) are excluded from the map and scoring
+                10 grid cells with no available plantable land (0% non-built-up, non-water land cover) are excluded from the map and scoring.
               </li>
             </ul>
           </div>
