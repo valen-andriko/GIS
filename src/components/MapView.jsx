@@ -58,8 +58,8 @@ export default function MapView({
     return {
       fillColor: getColor(valueOf(feature)),
       fillOpacity: selected ? (chosen ? 0.85 : 0.25) : 0.7,
-      color: chosen ? "#111111" : "#ffffff",
-      weight: chosen ? 1.5 : 0.5,
+      color: chosen ? "#111111" : "#4d4d4d",   
+      weight: chosen ? 1.5 : 0.8,
     };
   };
 

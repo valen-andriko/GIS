@@ -50,8 +50,7 @@ export default function AboutModal() {
 
             <h3 className="mt-3 text-sm font-semibold">Data</h3>
             <p className="text-sm text-gray-700">
-              The data currently shown is mock data used for development. Real
-              data sources will be listed here.
+              Data shown: PM2.5 and land cover from satellite imagery (GHAP, 2022; ESA WorldCover), population density from official 2025 kecamatan-level statistics, and PM10 estimated from measured PM2.5 (no adequate ground monitoring station exists for PM10 in Kota Bandung).
             </p>
 
             <h3 className="mt-3 text-sm font-semibold">Limitations</h3>
@@ -65,6 +64,12 @@ export default function AboutModal() {
               </li>
               <li>
                 Layers with different resolutions were resampled to one grid.
+              </li>
+              <li>
+                PM10 is not measured directly, it is estimated from measured PM2.5 using a fixed ratio (1.8x), based on ranges reported in regional air quality studies, because no PM10 monitoring station in Kota Bandung provides usable ground-truth data.
+              </li>
+              <li>
+                10 grid cells with no available plantable land (0% non-built-up, non-water land cover) are excluded from the map and scoring
               </li>
             </ul>
           </div>
