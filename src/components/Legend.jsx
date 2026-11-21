@@ -1,18 +1,19 @@
-import { COLOR_CLASSES, LAYERS } from "../utils/score";
-
-const fmt = (n) => Math.round(n).toLocaleString();
+import { COLOR_CLASSES } from "../utils/score";
+import { useLang } from "../i18n/context";
+import { formatNumber } from "../i18n/format";
 
 export default function Legend({ layer, ranges, hideOnMobile }) {
-  const meta = LAYERS.find((l) => l.key === layer);
+  const { t, locale } = useLang();
+  const unit = t(`unit.${layer}`);
 
   const rows = COLOR_CLASSES.map((c, i) => {
-    let text = c.label;
+    let text = t(`class.${c.key}`);
     if (layer !== "score") {
       const { min, max } = ranges[layer];
       const upper = i === 0 ? 1 : COLOR_CLASSES[i - 1].min;
       const lo = min + c.min * (max - min);
       const hi = min + upper * (max - min);
-      text = `${fmt(lo)} – ${fmt(hi)} ${meta.unit}`;
+      text = `${formatNumber(lo, locale, 0)} – ${formatNumber(hi, locale, 0)} ${unit}`;
     }
     return { color: c.color, text };
   });
@@ -24,7 +25,7 @@ export default function Legend({ layer, ranges, hideOnMobile }) {
       }`}
     >
       <p className="mb-2 text-sm font-semibold">
-        {layer === "score" ? "Planting priority" : meta.label}
+        {layer === "score" ? t("legend.title") : t(`layer.${layer}`)}
       </p>
       {rows.map((r) => (
         <div key={r.text} className="flex items-center gap-2 text-xs">

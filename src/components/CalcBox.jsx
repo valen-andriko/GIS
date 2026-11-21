@@ -1,9 +1,11 @@
-import { CRITERIA, getLabel } from "../utils/score";
-
-const fmt = (n) =>
-  Number(n).toLocaleString(undefined, { maximumFractionDigits: 1 });
+import { CRITERIA, getClassKey } from "../utils/score";
+import { useLang } from "../i18n/context";
+import { formatNumber, formatFixed } from "../i18n/format";
 
 export default function CalcBox({ info, weights, ranges, onClose }) {
+  const { t, locale } = useLang();
+  const fmt = (n) => formatNumber(n, locale, 1);
+
   const totalWeight = Object.values(weights).reduce((s, w) => s + w, 0) || 1;
 
   const rows = CRITERIA.map((c) => {
@@ -29,62 +31,60 @@ export default function CalcBox({ info, weights, ranges, onClose }) {
       <div className="mb-2 flex items-center gap-2">
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("common.close")}
           className="rounded px-2 py-1 text-lg hover:bg-gray-100"
         >
           ‹
         </button>
-        <p className="font-semibold">How the score is calculated</p>
+        <p className="font-semibold">{t("calc.title")}</p>
       </div>
 
-      <p className="mb-3 text-xs text-gray-600">
-        Each value is converted to a 0–1 scale: (value − min) ÷ (max − min),
-        using the lowest and highest value across all cells. Each result is
-        multiplied by its weight, then everything is added up.
-      </p>
+      <p className="mb-3 text-xs text-gray-600">{t("calc.intro")}</p>
 
-      <table className="w-full text-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="text-left text-gray-500">
-                <th className="pb-1">Criterion</th>
-                <th className="pb-1 text-right">Value</th>
-                <th className="pb-1 text-right">Min – Max</th>
-                <th className="pb-1 text-right">0–1</th>
-                <th className="pb-1 text-right">Weight</th>
-                <th className="pb-1 text-right">Points</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.key} className="border-t">
-                  <td className="py-1">{r.label}</td>
-                  <td className="py-1 text-right">{fmt(r.value)}</td>
-                  <td className="py-1 text-right">
-                    {fmt(r.min)} – {fmt(r.max)}
-                  </td>
-                  <td className="py-1 text-right">{r.normalized.toFixed(2)}</td>
-                  <td className="py-1 text-right">
-                    {Math.round(r.share * 100)}%
-                  </td>
-                  <td className="py-1 text-right">
-                    {r.contribution.toFixed(3)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t font-semibold">
-                <td className="pt-1" colSpan={5}>
-                  Final score ({getLabel(total)})
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="text-left text-gray-500">
+              <th className="pb-1">{t("calc.criterion")}</th>
+              <th className="pb-1 text-right">{t("calc.value")}</th>
+              <th className="pb-1 text-right">{t("calc.range")}</th>
+              <th className="pb-1 text-right">{t("calc.normalized")}</th>
+              <th className="pb-1 text-right">{t("calc.weight")}</th>
+              <th className="pb-1 text-right">{t("calc.points")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key} className="border-t">
+                <td className="py-1">{t(`layer.${r.key}`)}</td>
+                <td className="py-1 text-right">{fmt(r.value)}</td>
+                <td className="py-1 text-right">
+                  {fmt(r.min)} – {fmt(r.max)}
                 </td>
-                <td className="pt-1 text-right">{total.toFixed(2)}</td>
+                <td className="py-1 text-right">
+                  {formatFixed(r.normalized, locale, 2)}
+                </td>
+                <td className="py-1 text-right">
+                  {Math.round(r.share * 100)}%
+                </td>
+                <td className="py-1 text-right">
+                  {formatFixed(r.contribution, locale, 3)}
+                </td>
               </tr>
-            </tfoot>
-          </table>
-        </div>
-      </table>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t font-semibold">
+              <td className="pt-1" colSpan={5}>
+                {t("calc.final", { label: t(getClassKey(total)) })}
+              </td>
+              <td className="pt-1 text-right">
+                {formatFixed(total, locale, 2)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
   );
 }

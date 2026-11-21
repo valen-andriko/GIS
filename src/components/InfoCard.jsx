@@ -1,13 +1,11 @@
-import { getColor, getLabel } from "../utils/score";
+import { getColor, getClassKey } from "../utils/score";
+import { useLang } from "../i18n/context";
+import { formatNumber, formatFixed } from "../i18n/format";
 
-const ROWS = [
-  { key: "pm25", label: "PM2.5", unit: "µg/m³" },
-  { key: "pm10", label: "PM10", unit: "µg/m³" },
-  { key: "builtup", label: "Built-up area", unit: "%" },
-  { key: "pop", label: "Population density", unit: "people/km²" },
-];
+const ROWS = ["pm25", "pm10", "builtup", "pop"];
 
 export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
+  const { t, locale } = useLang();
   if (!info) return null;
   const { score } = info.values;
 
@@ -17,7 +15,7 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
         <div className="mb-2 flex items-center justify-between">
           <button
             onClick={onBack}
-            aria-label="Back"
+            aria-label={t("common.back")}
             className="rounded px-2 py-1 text-lg hover:bg-gray-100"
           >
             ‹
@@ -26,7 +24,7 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
             onClick={onCalc}
             className="text-xs font-medium text-blue-600 hover:underline"
           >
-            See calculation ›
+            {t("info.calc")}
           </button>
         </div>
       )}
@@ -40,7 +38,10 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
           style={{ backgroundColor: getColor(score) }}
         />
         <span className="text-sm">
-          Priority: {getLabel(score)} ({score.toFixed(2)})
+          {t("info.priority", {
+            label: t(getClassKey(score)),
+            score: formatFixed(score, locale, 2),
+          })}
         </span>
       </div>
 
@@ -49,19 +50,16 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
           onClick={onDetail}
           className="mt-3 text-sm font-medium text-blue-600 hover:underline"
         >
-          Detail ...
+          {t("info.detail")}
         </button>
       ) : (
         <table className="mt-3 w-full text-sm">
           <tbody>
-            {ROWS.map((r) => (
-              <tr key={r.key} className="border-t">
-                <td className="py-1 text-gray-600">{r.label}</td>
+            {ROWS.map((key) => (
+              <tr key={key} className="border-t">
+                <td className="py-1 text-gray-600">{t(`layer.${key}`)}</td>
                 <td className="py-1 text-right">
-                  {Number(info.values[r.key]).toLocaleString(undefined, {
-                    maximumFractionDigits: 1,
-                  })}{" "}
-                  {r.unit}
+                  {formatNumber(info.values[key], locale, 1)} {t(`unit.${key}`)}
                 </td>
               </tr>
             ))}

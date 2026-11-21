@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { getLabel } from "../utils/score";
+import { getClassKey } from "../utils/score";
+import { useLang } from "../i18n/context";
 
 export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
+  const { t } = useLang();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
 
@@ -14,7 +16,7 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
             setQuery("");
             onBack();
           }}
-          aria-label="Back"
+          aria-label={t("common.back")}
           className="rounded px-2 py-1 text-lg hover:bg-gray-100"
         >
           ‹
@@ -42,16 +44,14 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
   return (
     <div className="absolute left-1/2 top-1/2 z-[1000] w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-80">
       <div className="mb-3 rounded-lg bg-white/90 px-4 py-2 text-center shadow-md">
-        <p className="font-semibold">Where should trees be planted first?</p>
-        <p className="text-xs text-gray-500">
-          Kota Bandung · search a kecamatan
-        </p>
+        <p className="font-semibold">{t("search.title")}</p>
+        <p className="text-xs text-gray-500">{t("search.subtitle")}</p>
       </div>
 
       <input
         type="text"
         value={query}
-        placeholder="Search a kecamatan..."
+        placeholder={t("search.placeholder")}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
@@ -66,12 +66,12 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
         <ul className="absolute mt-1 max-h-64 w-full overflow-y-auto rounded-lg bg-white shadow-md">
           {!q && (
             <li className="px-4 pt-2 text-xs text-gray-400">
-              Top {suggestions.length} priority areas
+              {t("search.top", { count: suggestions.length })}
             </li>
           )}
           {suggestions.length === 0 && (
             <li className="px-4 py-2 text-sm text-gray-500">
-              No results found
+              {t("search.none")}
             </li>
           )}
           {suggestions.map((a) => (
@@ -85,7 +85,7 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
             >
               <span>{a.name}</span>
               <span className="text-xs text-gray-500">
-                #{a.rank} · {getLabel(a.score)}
+                #{a.rank} · {t(getClassKey(a.score))}
               </span>
             </li>
           ))}

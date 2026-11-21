@@ -6,11 +6,14 @@ import InfoCard from "./components/InfoCard";
 import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
 import CalcBox from "./components/CalcBox";
+import LanguageSwitch from "./components/LanguageSwitch";
 import { computeScores, getRanges, DEFAULT_WEIGHTS } from "./utils/score";
 import { buildAreas, getBounds } from "./utils/areas";
 import { supabase } from "./lib/supabase";
+import { useLang } from "./i18n/context";
 
 export default function App() {
+  const { t } = useLang();
   const [rawData, setRawData] = useState(null);
   const [error, setError] = useState(null);
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
@@ -46,7 +49,11 @@ export default function App() {
       if (!a) return null;
       return {
         title: a.name,
-        subtitle: `Kecamatan · rank ${a.rank} of ${areas.length} · average of ${a.cellCount} cells`,
+        subtitle: t("info.areaSubtitle", {
+          rank: a.rank,
+          total: areas.length,
+          cells: a.cellCount,
+        }),
         bounds: a.bounds,
         values: a,
       };
@@ -55,12 +62,12 @@ export default function App() {
     const f = data.features.find((feat) => feat.properties.id === selected.id);
     if (!f) return null;
     return {
-      title: `Cell #${f.properties.id}`,
-      subtitle: `Kecamatan ${f.properties.kecamatan}`,
+      title: t("info.cellTitle", { id: f.properties.id }),
+      subtitle: t("info.cellSubtitle", { name: f.properties.kecamatan }),
       bounds: getBounds([f]),
       values: f.properties,
     };
-  }, [selected, data, areas]);
+  }, [selected, data, areas, t]);
 
   const moveKey = selected
     ? `${selected.type}-${selected.name ?? selected.id}`
@@ -91,7 +98,7 @@ export default function App() {
       )}
       {!data && !error && (
         <div className="absolute inset-0 z-[2000] flex items-center justify-center bg-white">
-          Loading map data...
+          {t("app.loading")}
         </div>
       )}
       {data && (
@@ -116,6 +123,7 @@ export default function App() {
           />
 
           <div className="absolute right-[10px] top-24 z-[1000] flex flex-col items-end gap-2">
+            <LanguageSwitch />
             <LayerPanel
               layer={layer}
               onLayerChange={setLayer}
