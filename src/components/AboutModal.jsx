@@ -1,5 +1,17 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { useLang } from "../i18n/context";
+import { MIN_PLANTABLE_HA } from "../utils/score";
+
+const LIMITS = [
+  "limit1",
+  "limit2",
+  "limit3",
+  "limit4",
+  "limit5",
+  "limit6",
+  "limit7",
+];
 
 export default function AboutModal() {
   const { t } = useLang();
@@ -15,7 +27,8 @@ export default function AboutModal() {
         i
       </button>
 
-      {open && (
+      {open &&
+        createPortal(
         <div
           className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/40 p-4"
           onClick={() => setOpen(false)}
@@ -43,7 +56,9 @@ export default function AboutModal() {
             <h3 className="mt-3 text-sm font-semibold">
               {t("about.methodTitle")}
             </h3>
-            <p className="text-sm text-gray-700">{t("about.method")}</p>
+            <p className="text-sm text-gray-700">
+              {t("about.method", { min: MIN_PLANTABLE_HA })}
+            </p>
 
             <h3 className="mt-3 text-sm font-semibold">
               {t("about.dataTitle")}
@@ -54,15 +69,14 @@ export default function AboutModal() {
               {t("about.limitTitle")}
             </h3>
             <ul className="list-disc pl-5 text-sm text-gray-700">
-              <li>{t("about.limit1")}</li>
-              <li>{t("about.limit2")}</li>
-              <li>{t("about.limit3")}</li>
-              <li>{t("about.limit4")}</li>
-              <li>{t("about.limit5")}</li>
+              {LIMITS.map((key) => (
+                <li key={key}>{t(`about.${key}`, { min: MIN_PLANTABLE_HA })}</li>
+              ))}
             </ul>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body,
+        )}
     </>
   );
 }

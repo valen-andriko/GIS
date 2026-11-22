@@ -1,13 +1,14 @@
-import { getColor, getClassKey } from "../utils/score";
+import { getColor, getClassKey, MIN_PLANTABLE_HA } from "../utils/score";
 import { useLang } from "../i18n/context";
 import { formatNumber, formatFixed } from "../i18n/format";
 
-const ROWS = ["pm25", "pm10", "builtup", "pop"];
+const ROWS = ["pm25", "builtup", "pop", "plantable_ha"];
 
 export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
   const { t, locale } = useLang();
   if (!info) return null;
   const { score } = info.values;
+  const lowSpace = info.lowSpace;
 
   return (
     <div className="absolute bottom-2 left-2 right-2 z-[1000] max-h-[45vh] overflow-y-auto rounded-lg bg-white p-4 shadow-md sm:bottom-6 sm:left-auto sm:right-4 sm:max-h-none sm:w-72">
@@ -20,30 +21,38 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
           >
             ‹
           </button>
-          <button
-            onClick={onCalc}
-            className="text-xs font-medium text-blue-600 hover:underline"
-          >
-            {t("info.calc")}
-          </button>
+          {!lowSpace && (
+            <button
+              onClick={onCalc}
+              className="text-xs font-medium text-blue-600 hover:underline"
+            >
+              {t("info.calc")}
+            </button>
+          )}
         </div>
       )}
 
       <p className="font-semibold">{info.title}</p>
       <p className="text-xs text-gray-500">{info.subtitle}</p>
 
-      <div className="mt-2 flex items-center gap-2">
-        <span
-          className="inline-block h-4 w-4 rounded-sm"
-          style={{ backgroundColor: getColor(score) }}
-        />
-        <span className="text-sm">
-          {t("info.priority", {
-            label: t(getClassKey(score)),
-            score: formatFixed(score, locale, 2),
-          })}
-        </span>
-      </div>
+      {lowSpace ? (
+        <p className="mt-2 rounded bg-gray-100 p-2 text-xs text-gray-700">
+          {t("info.lowSpaceNote", { min: MIN_PLANTABLE_HA })}
+        </p>
+      ) : (
+        <div className="mt-2 flex items-center gap-2">
+          <span
+            className="inline-block h-4 w-4 rounded-sm"
+            style={{ backgroundColor: getColor(score) }}
+          />
+          <span className="text-sm">
+            {t("info.priority", {
+              label: t(getClassKey(score)),
+              score: formatFixed(score, locale, 2),
+            })}
+          </span>
+        </div>
+      )}
 
       {view === "summary" ? (
         <button
@@ -57,9 +66,18 @@ export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
           <tbody>
             {ROWS.map((key) => (
               <tr key={key} className="border-t">
-                <td className="py-1 text-gray-600">{t(`layer.${key}`)}</td>
+                <td className="py-1 text-gray-600">
+                  {key === "plantable_ha" && info.values.totalCells
+                    ? t("info.plantableTotal")
+                    : t(`layer.${key}`)}
+                </td>
                 <td className="py-1 text-right">
-                  {formatNumber(info.values[key], locale, 1)} {t(`unit.${key}`)}
+                  {formatNumber(
+                    info.values[key],
+                    locale,
+                    key === "plantable_ha" ? 2 : 1,
+                  )}{" "}
+                  {t(`unit.${key}`)}
                 </td>
               </tr>
             ))}

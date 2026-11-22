@@ -85,7 +85,9 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
             >
               <span>{a.name}</span>
               <span className="text-xs text-gray-500">
-                #{a.rank} · {t(getClassKey(a.score))}
+                {a.lowSpace
+                  ? t("search.lowSpace")
+                  : `#${a.rank} · ${t(getClassKey(a.score))}`}
               </span>
             </li>
           ))}

@@ -20,19 +20,16 @@ export function getBounds(features) {
   ];
 }
 
-const KEYS = ["score", "pm25", "pm10", "builtup", "pop"];
+const KEYS = ["pm25", "builtup", "pop"];
 
-// Average of each value over a list of cells
-function average(features) {
-  const result = {};
-  KEYS.forEach((k) => {
-    const sum = features.reduce((s, f) => s + f.properties[k], 0);
-    result[k] = sum / features.length;
-  });
-  return result;
+function mean(features, key) {
+  const sum = features.reduce((s, f) => s + f.properties[key], 0);
+  return sum / features.length;
 }
 
-// Groups cells by kecamatan and ranks them by average score
+// Groups cells by kecamatan and ranks them by the average score of their scored cells.
+// A kecamatan without any scored cell (all cells have too little plantable land)
+// is not ranked: rank = null, score = null, lowSpace = true. It is listed after the ranked ones.
 export function buildAreas(data) {
   const groups = {};
   data.features.forEach((f) => {
@@ -41,13 +38,34 @@ export function buildAreas(data) {
     groups[name].push(f);
   });
 
-  return Object.entries(groups)
-    .map(([name, features]) => ({
+  const areas = Object.entries(groups).map(([name, features]) => {
+    const scored = features.filter((f) => f.properties.eligible);
+    const lowSpace = scored.length === 0;
+    const source = lowSpace ? features : scored;
+
+    const area = {
       name,
-      cellCount: features.length,
+      lowSpace,
+      cellCount: scored.length,
+      totalCells: features.length,
+      plantable_ha: features.reduce((s, f) => s + f.properties.plantable_ha, 0),
       bounds: getBounds(features),
-      ...average(features),
-    }))
+      score: lowSpace ? null : mean(scored, "score"),
+    };
+    KEYS.forEach((k) => {
+      area[k] = mean(source, k);
+    });
+    return area;
+  });
+
+  const ranked = areas
+    .filter((a) => !a.lowSpace)
     .sort((a, b) => b.score - a.score)
-    .map((area, i) => ({ ...area, rank: i + 1 }));
+    .map((a, i) => ({ ...a, rank: i + 1 }));
+  const unranked = areas
+    .filter((a) => a.lowSpace)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((a) => ({ ...a, rank: null }));
+
+  return [...ranked, ...unranked];
 }

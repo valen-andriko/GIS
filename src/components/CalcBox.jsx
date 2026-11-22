@@ -1,4 +1,4 @@
-import { CRITERIA, getClassKey } from "../utils/score";
+import { CRITERIA, MIN_PLANTABLE_HA, getClassKey } from "../utils/score";
 import { useLang } from "../i18n/context";
 import { formatNumber, formatFixed } from "../i18n/format";
 
@@ -39,7 +39,7 @@ export default function CalcBox({ info, weights, ranges, onClose }) {
         <p className="font-semibold">{t("calc.title")}</p>
       </div>
 
-      <p className="mb-3 text-xs text-gray-600">{t("calc.intro")}</p>
+      <p className="mb-3 text-xs text-gray-600">{t("calc.intro", { min: MIN_PLANTABLE_HA })}</p>
 
       <div className="overflow-x-auto">
         <table className="w-full text-xs">

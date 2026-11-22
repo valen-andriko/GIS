@@ -7,7 +7,7 @@ import {
   useMap,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { getColor } from "../utils/score";
+import { getColor, LOW_SPACE_COLOR } from "../utils/score";
 
 const BANDUNG_CENTER = [-6.9175, 107.6191];
 
@@ -55,10 +55,12 @@ export default function MapView({
 
   const style = (feature) => {
     const chosen = isSelected(feature);
+    // cells with too little plantable land have no score: grey on the score layer
+    const noScore = layer === "score" && !feature.properties.eligible;
     return {
-      fillColor: getColor(valueOf(feature)),
+      fillColor: noScore ? LOW_SPACE_COLOR : getColor(valueOf(feature)),
       fillOpacity: selected ? (chosen ? 0.85 : 0.25) : 0.7,
-      color: chosen ? "#111111" : "#4d4d4d",   
+      color: chosen ? "#111111" : "#4d4d4d",
       weight: chosen ? 1.5 : 0.8,
     };
   };

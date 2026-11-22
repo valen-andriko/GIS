@@ -9,11 +9,17 @@ export const translations = {
     "search.placeholder": "Search a kecamatan...",
     "search.top": "Top {count} priority areas",
     "search.none": "No results found",
+    "search.lowSpace": "Limited land",
 
     "info.areaSubtitle":
       "Kecamatan · rank {rank} of {total} · average of {cells} cells",
     "info.cellTitle": "Cell #{id}",
     "info.cellSubtitle": "Kecamatan {name}",
+    "info.areaSubtitleLowSpace":
+      "Kecamatan · not ranked · no cell with at least {min} ha of plantable land",
+    "info.lowSpaceNote":
+      "Less than {min} ha of plantable land, so no priority score is given. The need may still be high, but regular planting is hard here. Consider alternatives such as vertical gardens or green roofs.",
+    "info.plantableTotal": "Plantable land (total)",
     "info.priority": "Priority: {label} ({score})",
     "info.detail": "Detail ...",
     "info.calc": "See calculation ›",
@@ -26,17 +32,18 @@ export const translations = {
 
     "layer.score": "Final priority score",
     "layer.pm25": "PM2.5",
-    "layer.pm10": "PM10",
     "layer.builtup": "Built-up area",
     "layer.pop": "Population density",
+    "layer.plantable_ha": "Plantable land",
 
     "unit.score": "",
     "unit.pm25": "µg/m³",
-    "unit.pm10": "µg/m³",
     "unit.builtup": "%",
     "unit.pop": "people/km²",
+    "unit.plantable_ha": "ha",
 
     "legend.title": "Planting priority",
+    "legend.lowSpace": "Limited plantable land (< {min} ha)",
 
     "panel.open": "Layers & weights",
     "panel.layer": "Map layer",
@@ -45,7 +52,7 @@ export const translations = {
 
     "calc.title": "How the score is calculated",
     "calc.intro":
-      "Each value is converted to a 0–1 scale: (value − min) ÷ (max − min), using the lowest and highest value across all cells. Each result is multiplied by its weight, then everything is added up.",
+      "Each value is converted to a 0–1 scale: (value − min) ÷ (max − min), using the lowest and highest value across all cells with at least {min} ha of plantable land. Each result is multiplied by its weight, then everything is added up.",
     "calc.criterion": "Criterion",
     "calc.value": "Value",
     "calc.range": "Min – Max",
@@ -61,10 +68,10 @@ export const translations = {
       "This map shows where trees should be planted first in Kota Bandung to reduce residents’ exposure to air pollution.",
     "about.methodTitle": "Method",
     "about.method":
-      "The city is divided into grid cells. Each cell has four values: PM2.5, PM10, built-up area, and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). A higher score means a higher planting priority. The weights can be changed in “Layers & weights”.",
+      "The city is divided into 1 km × 1 km grid cells. Each cell has three values: PM2.5, built-up area, and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). A higher score means a higher planting priority. The default weights come from an AHP pairwise comparison by the authors (built-up 64%, population 26%, PM2.5 10%) and can be changed in “Layers & weights”. Cells with less than {min} ha of plantable land are not scored and are shown in grey.",
     "about.dataTitle": "Data",
     "about.data":
-      "Data shown: PM2.5 and land cover from satellite imagery (GHAP, 2022; ESA WorldCover), population density from official 2025 kecamatan-level statistics, and PM10 estimated from measured PM2.5 (no adequate ground monitoring station exists for PM10 in Kota Bandung).",
+      "PM2.5 and land cover (built-up area and plantable land) come from satellite imagery (GHAP, 2022; ESA WorldCover). Plantable land means grassland, cropland and bare or sparsely vegetated land (WorldCover classes 30, 40 and 60); existing tree cover, built-up areas and water are not counted. Population density comes from official 2025 kecamatan-level statistics.",
     "about.limitTitle": "Limitations",
     "about.limit1":
       "Pollution data is coarse and not verified against ground sensors.",
@@ -73,9 +80,13 @@ export const translations = {
     "about.limit3":
       "Layers with different resolutions were resampled to one grid.",
     "about.limit4":
-      "PM10 is not measured directly, it is estimated from measured PM2.5 using a fixed ratio (1.8x), based on ranges reported in regional air quality studies, because no PM10 monitoring station in Kota Bandung provides usable ground-truth data.",
+      "PM10 is not a separate criterion. No PM10 monitoring station in Kota Bandung provides usable ground-truth data, and an estimate from PM2.5 would only repeat the same information.",
     "about.limit5":
-      "10 grid cells with no available plantable land (0% non-built-up, non-water land cover) are excluded from the map and scoring.",
+      "Cells with less than {min} ha of plantable land are not scored. The {min} ha threshold is an assumption, and the ranking changes when it changes. Kecamatan without any scored cell are listed as not ranked.",
+    "about.limit6":
+      "The weights reflect the authors’ judgment (AHP pairwise comparison). Built-up area, population density and PM2.5 are positively correlated, so they partly measure the same thing: how dense and urbanized an area is.",
+    "about.limit7":
+      "The map is a first screening tool. Choosing actual planting sites needs a field survey (soil, underground utilities, land permits).",
   },
 
   id: {
@@ -88,11 +99,17 @@ export const translations = {
     "search.placeholder": "Cari kecamatan...",
     "search.top": "{count} area prioritas teratas",
     "search.none": "Tidak ada hasil",
+    "search.lowSpace": "Lahan minim",
 
     "info.areaSubtitle":
       "Kecamatan · peringkat {rank} dari {total} · rata-rata dari {cells} sel",
     "info.cellTitle": "Sel #{id}",
     "info.cellSubtitle": "Kecamatan {name}",
+    "info.areaSubtitleLowSpace":
+      "Kecamatan · tidak diberi peringkat · tidak ada sel dengan lahan tanam minimal {min} ha",
+    "info.lowSpaceNote":
+      "Lahan yang bisa ditanami kurang dari {min} ha, sehingga tidak diberi skor prioritas. Kebutuhannya bisa saja tinggi, tetapi penanaman biasa sulit dilakukan di sini. Pertimbangkan alternatif seperti taman vertikal atau atap hijau.",
+    "info.plantableTotal": "Lahan tanam (total)",
     "info.priority": "Prioritas: {label} ({score})",
     "info.detail": "Detail ...",
     "info.calc": "Lihat perhitungan ›",
@@ -105,17 +122,18 @@ export const translations = {
 
     "layer.score": "Skor prioritas akhir",
     "layer.pm25": "PM2.5",
-    "layer.pm10": "PM10",
     "layer.builtup": "Area terbangun",
     "layer.pop": "Kepadatan penduduk",
+    "layer.plantable_ha": "Lahan tanam",
 
     "unit.score": "",
     "unit.pm25": "µg/m³",
-    "unit.pm10": "µg/m³",
     "unit.builtup": "%",
     "unit.pop": "jiwa/km²",
+    "unit.plantable_ha": "ha",
 
     "legend.title": "Prioritas penanaman",
+    "legend.lowSpace": "Lahan tanam minim (< {min} ha)",
 
     "panel.open": "Lapisan & bobot",
     "panel.layer": "Lapisan peta",
@@ -124,7 +142,7 @@ export const translations = {
 
     "calc.title": "Cara skor dihitung",
     "calc.intro":
-      "Setiap nilai diubah ke skala 0–1: (nilai − min) ÷ (maks − min), memakai nilai terendah dan tertinggi dari seluruh sel. Setiap hasil dikalikan bobotnya, lalu semuanya dijumlahkan.",
+      "Setiap nilai diubah ke skala 0–1: (nilai − min) ÷ (maks − min), memakai nilai terendah dan tertinggi dari seluruh sel dengan lahan tanam minimal {min} ha. Setiap hasil dikalikan bobotnya, lalu semuanya dijumlahkan.",
     "calc.criterion": "Kriteria",
     "calc.value": "Nilai",
     "calc.range": "Min – Maks",
@@ -140,10 +158,10 @@ export const translations = {
       "Peta ini menunjukkan di mana pohon sebaiknya ditanam lebih dulu di Kota Bandung untuk mengurangi paparan polusi udara bagi warga.",
     "about.methodTitle": "Metode",
     "about.method":
-      "Kota dibagi menjadi sel-sel grid. Setiap sel memiliki empat nilai: PM2.5, PM10, area terbangun, dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot dapat diubah di “Lapisan & bobot”.",
+      "Kota dibagi menjadi sel-sel grid berukuran 1 km × 1 km. Setiap sel memiliki tiga nilai: PM2.5, area terbangun, dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot awal berasal dari perbandingan berpasangan AHP oleh penulis (area terbangun 64%, penduduk 26%, PM2.5 10%) dan dapat diubah di “Lapisan & bobot”. Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor dan ditampilkan abu-abu.",
     "about.dataTitle": "Data",
     "about.data":
-      "Data yang ditampilkan: PM2.5 dan tutupan lahan dari citra satelit (GHAP, 2022; ESA WorldCover), kepadatan penduduk dari statistik resmi tingkat kecamatan tahun 2025, dan PM10 yang diestimasi dari PM2.5 terukur (tidak ada stasiun pemantauan PM10 yang memadai di Kota Bandung).",
+      "PM2.5 dan tutupan lahan (area terbangun dan lahan tanam) berasal dari citra satelit (GHAP, 2022; ESA WorldCover). Lahan tanam adalah padang rumput, lahan pertanian, dan lahan terbuka atau bervegetasi jarang (kelas WorldCover 30, 40, dan 60); tutupan pohon yang sudah ada, area terbangun, dan air tidak dihitung. Kepadatan penduduk berasal dari statistik resmi tingkat kecamatan tahun 2025.",
     "about.limitTitle": "Keterbatasan",
     "about.limit1":
       "Data polusi beresolusi kasar dan belum diverifikasi dengan sensor di lapangan.",
@@ -152,8 +170,12 @@ export const translations = {
     "about.limit3":
       "Layer dengan resolusi berbeda disesuaikan (resampling) ke satu grid.",
     "about.limit4":
-      "PM10 tidak diukur langsung, melainkan diestimasi dari PM2.5 terukur dengan rasio tetap (1,8x), berdasarkan rentang yang dilaporkan dalam studi kualitas udara regional, karena tidak ada stasiun pemantauan PM10 di Kota Bandung yang menyediakan data acuan lapangan yang dapat dipakai.",
+      "PM10 tidak dipakai sebagai kriteria terpisah. Tidak ada stasiun pemantauan PM10 di Kota Bandung yang menyediakan data acuan lapangan yang dapat dipakai, dan estimasi dari PM2.5 hanya akan mengulang informasi yang sama.",
     "about.limit5":
-      "10 sel grid tanpa lahan yang dapat ditanami (0% tutupan lahan non-terbangun dan non-air) tidak ditampilkan di peta dan tidak diberi skor.",
+      "Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor. Batas {min} ha adalah asumsi, dan peringkat berubah jika batas ini berubah. Kecamatan tanpa satu pun sel yang diberi skor dicantumkan sebagai tidak diberi peringkat.",
+    "about.limit6":
+      "Bobot mencerminkan penilaian penulis (perbandingan berpasangan AHP). Area terbangun, kepadatan penduduk, dan PM2.5 berkorelasi positif, sehingga sebagian mengukur hal yang sama: seberapa padat dan terurbanisasi suatu area.",
+    "about.limit7":
+      "Peta ini adalah alat penyaringan awal. Menentukan lokasi tanam yang sebenarnya memerlukan survei lapangan (tanah, utilitas bawah tanah, izin lahan).",
   },
 };

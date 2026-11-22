@@ -1,0 +1,36 @@
+-- Run AFTER scripts/seed_v2.sql (which creates grid_cells_v2).
+-- Public read access, same pattern as the original grid_cells table.
+alter table public.grid_cells_v2 enable row level security;
+
+create policy "Public read access" on public.grid_cells_v2
+  for select to anon, authenticated using (true);
+
+grant select on public.grid_cells_v2 to anon, authenticated;
+
+create or replace function public.get_grid_v2()
+ returns json
+ language sql
+ stable
+ set search_path to 'public', 'extensions'
+as $function$
+  select json_build_object(
+    'type', 'FeatureCollection',
+    'features', coalesce(json_agg(
+      json_build_object(
+        'type', 'Feature',
+        'properties', json_build_object(
+          'id', id,
+          'kecamatan', kecamatan,
+          'pm25', pm25,
+          'builtup', builtup,
+          'pop', pop,
+          'plantable_ha', plantable_ha
+        ),
+        'geometry', st_asgeojson(geom)::json
+      ) order by id
+    ), '[]'::json)
+  )
+  from grid_cells_v2;
+$function$;
+
+grant execute on function public.get_grid_v2() to anon, authenticated;

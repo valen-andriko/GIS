@@ -7,7 +7,12 @@ import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
 import CalcBox from "./components/CalcBox";
 import LanguageSwitch from "./components/LanguageSwitch";
-import { computeScores, getRanges, DEFAULT_WEIGHTS } from "./utils/score";
+import {
+  computeScores,
+  getRanges,
+  DEFAULT_WEIGHTS,
+  MIN_PLANTABLE_HA,
+} from "./utils/score";
 import { buildAreas, getBounds } from "./utils/areas";
 import { supabase } from "./lib/supabase";
 import { useLang } from "./i18n/context";
@@ -23,14 +28,24 @@ export default function App() {
   const [showCalc, setShowCalc] = useState(false);
 
   useEffect(() => {
-    supabase.rpc("get_grid").then(({ data, error }) => {
+    supabase.rpc("get_grid_v2").then(({ data, error }) => {
       if (error) setError(error.message);
       else setRawData(data);
     });
   }, []);
 
+  // min and max over the cells that get a score (used for the score and its calculation)
   const ranges = useMemo(
     () => (rawData ? getRanges(rawData) : null),
+    [rawData],
+  );
+
+  // min and max over all cells (used to color the single-criterion layers)
+  const layerRanges = useMemo(
+    () =>
+      rawData
+        ? getRanges(rawData, Object.keys(DEFAULT_WEIGHTS), false)
+        : null,
     [rawData],
   );
 
@@ -49,11 +64,14 @@ export default function App() {
       if (!a) return null;
       return {
         title: a.name,
-        subtitle: t("info.areaSubtitle", {
-          rank: a.rank,
-          total: areas.length,
-          cells: a.cellCount,
-        }),
+        subtitle: a.lowSpace
+          ? t("info.areaSubtitleLowSpace", { min: MIN_PLANTABLE_HA })
+          : t("info.areaSubtitle", {
+              rank: a.rank,
+              total: areas.filter((x) => !x.lowSpace).length,
+              cells: a.cellCount,
+            }),
+        lowSpace: a.lowSpace,
         bounds: a.bounds,
         values: a,
       };
@@ -64,6 +82,7 @@ export default function App() {
     return {
       title: t("info.cellTitle", { id: f.properties.id }),
       subtitle: t("info.cellSubtitle", { name: f.properties.kecamatan }),
+      lowSpace: !f.properties.eligible,
       bounds: getBounds([f]),
       values: f.properties,
     };
@@ -109,11 +128,15 @@ export default function App() {
             bounds={selectedInfo ? selectedInfo.bounds : null}
             moveKey={moveKey}
             layer={layer}
-            ranges={ranges}
+            ranges={layerRanges}
             weights={weights}
             onSelectCell={(id) => select({ type: "cell", id })}
           />
-          <Legend layer={layer} ranges={ranges} hideOnMobile={!!selectedInfo} />
+          <Legend
+            layer={layer}
+            ranges={layerRanges}
+            hideOnMobile={!!selectedInfo}
+          />
 
           <SearchBox
             areas={areas}
@@ -147,7 +170,7 @@ export default function App() {
             onCalc={() => setShowCalc((s) => !s)}
           />
 
-          {showCalc && selectedInfo && view === "detail" && (
+          {showCalc && selectedInfo && !selectedInfo.lowSpace && view === "detail" && (
             <CalcBox
               info={selectedInfo}
               weights={weights}

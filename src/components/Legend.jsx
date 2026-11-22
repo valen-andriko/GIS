@@ -1,4 +1,8 @@
-import { COLOR_CLASSES } from "../utils/score";
+import {
+  COLOR_CLASSES,
+  LOW_SPACE_COLOR,
+  MIN_PLANTABLE_HA,
+} from "../utils/score";
 import { useLang } from "../i18n/context";
 import { formatNumber } from "../i18n/format";
 
@@ -17,6 +21,14 @@ export default function Legend({ layer, ranges, hideOnMobile }) {
     }
     return { color: c.color, text };
   });
+
+  // the grey class only exists on the score layer
+  if (layer === "score") {
+    rows.push({
+      color: LOW_SPACE_COLOR,
+      text: t("legend.lowSpace", { min: MIN_PLANTABLE_HA }),
+    });
+  }
 
   return (
     <div

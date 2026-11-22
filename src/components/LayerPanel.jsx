@@ -53,7 +53,7 @@ export default function LayerPanel({
                 type="range"
                 min="0"
                 max="100"
-                step="5"
+                step="1"
                 value={Math.round(weights[c.key] * 100)}
                 onChange={(e) =>
                   onWeightChange(c.key, Number(e.target.value) / 100)
