@@ -5,6 +5,7 @@ import SearchBox from "./components/SearchBox";
 import InfoCard from "./components/InfoCard";
 import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
+import DownloadCsvButton from "./components/DownloadCsvButton";
 import CalcBox from "./components/CalcBox";
 import LanguageSwitch from "./components/LanguageSwitch";
 import {
@@ -156,6 +157,7 @@ export default function App() {
               }
               onReset={reset}
             />
+            <DownloadCsvButton areas={areas} weights={weights} />
             <AboutModal />
           </div>
 
