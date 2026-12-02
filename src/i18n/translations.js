@@ -32,7 +32,7 @@ export const translations = {
 
     "layer.score": "Final priority score",
     "layer.pm25": "PM2.5",
-    "layer.builtup": "Built-up area",
+    "layer.builtup": "Built-up area (land cover)",
     "layer.pop": "Population density",
     "layer.plantable_ha": "Plantable land",
 
@@ -99,7 +99,7 @@ export const translations = {
       "This map shows where trees should be planted first in Kota Bandung to reduce residents’ exposure to air pollution.",
     "about.methodTitle": "Method",
     "about.method":
-      "The city is divided into 1 km × 1 km grid cells. Each cell has three values: PM2.5, built-up area, and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). A higher score means a higher planting priority. The default weights come from an AHP pairwise comparison by the authors (built-up 64%, population 26%, PM2.5 10%) and can be changed in “Layers & weights”. Cells with less than {min} ha of plantable land are not scored and are shown in grey.",
+      "The city is divided into 1 km × 1 km grid cells. Each cell has three values: PM2.5, built-up area (from land cover), and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). The map shows the average score of the cells inside each kecamatan. A higher score means a higher planting priority. The default weights come from an AHP pairwise comparison by the authors (built-up 64%, population 26%, PM2.5 10%) and can be changed in “Layers & weights”. Cells with less than {min} ha of plantable land are not scored; a kecamatan without any scored cell is shown in grey.",
     "about.dataTitle": "Data",
     "about.data":
       "PM2.5 and land cover (built-up area and plantable land) come from satellite imagery (GHAP, 2022; ESA WorldCover). Plantable land means grassland, cropland and bare or sparsely vegetated land (WorldCover classes 30, 40 and 60); existing tree cover, built-up areas and water are not counted. Population density comes from official 2025 kecamatan-level statistics.",
@@ -118,6 +118,27 @@ export const translations = {
       "The weights reflect the authors’ judgment (AHP pairwise comparison). Built-up area, population density and PM2.5 are positively correlated, so they partly measure the same thing: how dense and urbanized an area is.",
     "about.limit7":
       "The map is a first screening tool. Choosing actual planting sites needs a field survey (soil, underground utilities, land permits).",
+    "tutorial.button": "How to use this map",
+    "tutorial.step": "Step {current} of {total}",
+    "tutorial.next": "Next",
+    "tutorial.skip": "Skip",
+    "tutorial.start": "Start exploring",
+    "tutorial.welcome.title": "Welcome to GreenGIS",
+    "tutorial.welcome.text":
+      "This map shows where trees should be planted first in Kota Bandung, so fewer people breathe polluted air. This quick guide takes about 1 minute.",
+    "tutorial.colors.title": "1. Read the colors",
+    "tutorial.colors.text":
+      "Each kecamatan (district) is colored by planting priority. The darker the red, the more urgent it is to plant trees there.",
+    "tutorial.colors.grey": "Grey: too little free land to plant trees",
+    "tutorial.pick.title": "2. Pick a kecamatan",
+    "tutorial.pick.text":
+      "Type a name in the search box, or click a district on the map. A card shows its rank and priority. Press “Detail ...” to see the numbers, then “See calculation” to see how the score was made.",
+    "tutorial.layers.title": "3. Change what you see",
+    "tutorial.layers.text":
+      "Open “Layers & weights”. Pick a layer to look at PM2.5, built-up area or population on its own. Move the sliders to decide which factor matters more. The colors and the ranking update right away.",
+    "tutorial.tools.title": "4. Other buttons",
+    "tutorial.tools.text":
+      "“Reset” brings the map and sliders back to the start. “Download CSV” saves the ranking. “EN / ID” changes the language. The “i” button explains the method and its limits, and the “?” button opens this guide again.",
   },
 
   id: {
@@ -153,7 +174,7 @@ export const translations = {
 
     "layer.score": "Skor prioritas akhir",
     "layer.pm25": "PM2.5",
-    "layer.builtup": "Area terbangun",
+    "layer.builtup": "Area terbangun (tutupan lahan)",
     "layer.pop": "Kepadatan penduduk",
     "layer.plantable_ha": "Lahan tanam",
 
@@ -220,7 +241,7 @@ export const translations = {
       "Peta ini menunjukkan di mana pohon sebaiknya ditanam lebih dulu di Kota Bandung untuk mengurangi paparan polusi udara bagi warga.",
     "about.methodTitle": "Metode",
     "about.method":
-      "Kota dibagi menjadi sel-sel grid berukuran 1 km × 1 km. Setiap sel memiliki tiga nilai: PM2.5, area terbangun, dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot awal berasal dari perbandingan berpasangan AHP oleh penulis (area terbangun 64%, penduduk 26%, PM2.5 10%) dan dapat diubah di “Lapisan & bobot”. Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor dan ditampilkan abu-abu.",
+      "Kota dibagi menjadi sel-sel grid berukuran 1 km × 1 km. Setiap sel memiliki tiga nilai: PM2.5, area terbangun (dari tutupan lahan), dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Peta menampilkan rata-rata skor sel di dalam tiap kecamatan. Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot awal berasal dari perbandingan berpasangan AHP oleh penulis (area terbangun 64%, penduduk 26%, PM2.5 10%) dan dapat diubah di “Lapisan & bobot”. Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor; kecamatan tanpa satu pun sel yang diberi skor ditampilkan abu-abu.",
     "about.dataTitle": "Data",
     "about.data":
       "PM2.5 dan tutupan lahan (area terbangun dan lahan tanam) berasal dari citra satelit (GHAP, 2022; ESA WorldCover). Lahan tanam adalah padang rumput, lahan pertanian, dan lahan terbuka atau bervegetasi jarang (kelas WorldCover 30, 40, dan 60); tutupan pohon yang sudah ada, area terbangun, dan air tidak dihitung. Kepadatan penduduk berasal dari statistik resmi tingkat kecamatan tahun 2025.",
@@ -237,6 +258,28 @@ export const translations = {
       "Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor. Batas {min} ha adalah asumsi, dan peringkat berubah jika batas ini berubah. Kecamatan tanpa satu pun sel yang diberi skor dicantumkan sebagai tidak diberi peringkat.",
     "about.limit6":
       "Bobot mencerminkan penilaian penulis (perbandingan berpasangan AHP). Area terbangun, kepadatan penduduk, dan PM2.5 berkorelasi positif, sehingga sebagian mengukur hal yang sama: seberapa padat dan terurbanisasi suatu area.",
+    "tutorial.button": "Cara memakai peta ini",
+    "tutorial.step": "Langkah {current} dari {total}",
+    "tutorial.next": "Lanjut",
+    "tutorial.skip": "Lewati",
+    "tutorial.start": "Mulai menjelajah",
+    "tutorial.welcome.title": "Selamat datang di GreenGIS",
+    "tutorial.welcome.text":
+      "Peta ini menunjukkan di mana pohon sebaiknya ditanam lebih dulu di Kota Bandung, supaya lebih sedikit orang yang menghirup udara tercemar. Panduan singkat ini hanya sekitar 1 menit.",
+    "tutorial.colors.title": "1. Baca warnanya",
+    "tutorial.colors.text":
+      "Setiap kecamatan diberi warna sesuai prioritas penanaman. Makin merah tua, makin mendesak untuk ditanami pohon.",
+    "tutorial.colors.grey":
+      "Abu-abu: lahan kosong terlalu sedikit untuk ditanami",
+    "tutorial.pick.title": "2. Pilih kecamatan",
+    "tutorial.pick.text":
+      "Ketik nama di kotak pencarian, atau klik kecamatan di peta. Sebuah kartu menampilkan peringkat dan prioritasnya. Tekan “Detail ...” untuk melihat angkanya, lalu “Lihat perhitungan” untuk melihat cara skor dibuat.",
+    "tutorial.layers.title": "3. Ubah tampilan peta",
+    "tutorial.layers.text":
+      "Buka “Lapisan & bobot”. Pilih lapisan untuk melihat PM2.5, area terbangun, atau penduduk secara terpisah. Geser slider untuk menentukan faktor mana yang lebih penting. Warna dan peringkat langsung berubah.",
+    "tutorial.tools.title": "4. Tombol lainnya",
+    "tutorial.tools.text":
+      "“Atur ulang” mengembalikan peta dan slider ke kondisi awal. “Unduh CSV” menyimpan peringkat. “EN / ID” mengganti bahasa. Tombol “i” menjelaskan metode dan keterbatasannya, dan tombol “?” membuka panduan ini lagi.",
     "about.limit7":
       "Peta ini adalah alat penyaringan awal. Menentukan lokasi tanam yang sebenarnya memerlukan survei lapangan (tanah, utilitas bawah tanah, izin lahan).",
   },
