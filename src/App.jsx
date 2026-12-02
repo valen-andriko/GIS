@@ -6,6 +6,7 @@ import InfoCard from "./components/InfoCard";
 import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
 import DownloadCsvButton from "./components/DownloadCsvButton";
+import ViewToggle from "./components/ViewToggle";
 import CalcBox from "./components/CalcBox";
 import LanguageSwitch from "./components/LanguageSwitch";
 import {
@@ -27,9 +28,19 @@ export default function App() {
   const [selected, setSelected] = useState(null); // null, kecamatan, or cell
   const [view, setView] = useState("summary"); // 'summary' or 'detail'
   const [showCalc, setShowCalc] = useState(false);
+  const [mode, setMode] = useState("kecamatan"); // 'kecamatan' or 'cells'
+  const [boundaries, setBoundaries] = useState(null);
+
+  // kecamatan outlines (a static file); the map still works without them
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/kecamatan.geojson`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then(setBoundaries)
+      .catch(() => setBoundaries(null));
+  }, []);
 
   useEffect(() => {
-    supabase.rpc("get_grid_v2").then(({ data, error }) => {
+    supabase.rpc("get_grid_hex").then(({ data, error }) => {
       if (error) setError(error.message);
       else setRawData(data);
     });
@@ -104,6 +115,12 @@ export default function App() {
     setShowCalc(false);
   };
 
+  const changeMode = (m) => {
+    setMode(m);
+    setSelected(null);
+    setShowCalc(false);
+  };
+
   const reset = () => {
     setWeights(DEFAULT_WEIGHTS);
     setLayer("score");
@@ -125,6 +142,10 @@ export default function App() {
         <>
           <MapView
             data={data}
+            mode={mode}
+            areas={areas}
+            boundaries={boundaries}
+            onSelectKecamatan={(name) => select({ type: "kecamatan", name })}
             selected={selected}
             bounds={selectedInfo ? selectedInfo.bounds : null}
             moveKey={moveKey}
@@ -148,6 +169,7 @@ export default function App() {
 
           <div className="absolute right-[10px] top-24 z-[1000] flex flex-col items-end gap-2">
             <LanguageSwitch />
+            {boundaries && <ViewToggle mode={mode} onChange={changeMode} />}
             <LayerPanel
               layer={layer}
               onLayerChange={setLayer}
