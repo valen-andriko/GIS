@@ -36,6 +36,10 @@ export const translations = {
     "layer.pop": "Population density",
     "layer.plantable_ha": "Plantable land",
 
+    "view.label": "Map view",
+    "view.kecamatan": "Kecamatan",
+    "view.cells": "Cells",
+
     "unit.score": "",
     "unit.pm25": "µg/m³",
     "unit.builtup": "%",
@@ -152,6 +156,10 @@ export const translations = {
     "layer.builtup": "Area terbangun",
     "layer.pop": "Kepadatan penduduk",
     "layer.plantable_ha": "Lahan tanam",
+
+    "view.label": "Tampilan peta",
+    "view.kecamatan": "Kecamatan",
+    "view.cells": "Sel",
 
     "unit.score": "",
     "unit.pm25": "µg/m³",
