@@ -5,7 +5,7 @@ import SearchBox from "./components/SearchBox";
 import InfoCard from "./components/InfoCard";
 import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
-import TutorialModal from "./components/TutorialModal";
+import TourOverlay from "./components/TourOverlay";
 import DownloadCsvButton from "./components/DownloadCsvButton";
 import CalcBox from "./components/CalcBox";
 import LanguageSwitch from "./components/LanguageSwitch";
@@ -29,7 +29,7 @@ export default function App() {
   const [view, setView] = useState("summary"); // 'summary' or 'detail'
   const [showCalc, setShowCalc] = useState(false);
   const [boundaries, setBoundaries] = useState(null);
-  const [showTutorial, setShowTutorial] = useState(true); // opens when the page loads
+  const [showTutorial, setShowTutorial] = useState(true); // the tour opens when the page loads
   const [resetCount, setResetCount] = useState(0); // makes the map fly back home on Reset
 
   // kecamatan boundaries (a static file)
@@ -102,8 +102,18 @@ export default function App() {
     setShowCalc(false);
   };
 
+  // Plays the tour from the start: closes the info card and brings the map
+  // back home first, so the search box is there to point at.
+  const startTour = () => {
+    setSelected(null);
+    setView("summary");
+    setShowCalc(false);
+    setResetCount((c) => c + 1);
+    setShowTutorial(true);
+  };
+
   // Back to the starting state of the map (weights, layer, selection, zoom).
-  // The tutorial is not touched, so it does not open again.
+  // The tour is not touched, so it does not open again.
   const reset = () => {
     setWeights(DEFAULT_WEIGHTS);
     setLayer("score");
@@ -153,20 +163,24 @@ export default function App() {
 
           <div className="absolute right-[10px] top-24 z-[1000] flex flex-col items-end gap-2">
             <LanguageSwitch />
-            <LayerPanel
-              layer={layer}
-              onLayerChange={setLayer}
-              weights={weights}
-              onWeightChange={(key, value) =>
-                setWeights((prev) => ({ ...prev, [key]: value }))
-              }
-              onReset={reset}
-            />
-            <DownloadCsvButton areas={areas} weights={weights} />
-            <div className="flex gap-2">
-              <TutorialModal
+            <div data-tour="layers">
+              <LayerPanel
+                layer={layer}
+                onLayerChange={setLayer}
+                weights={weights}
+                onWeightChange={(key, value) =>
+                  setWeights((prev) => ({ ...prev, [key]: value }))
+                }
+                onReset={reset}
+              />
+            </div>
+            <div data-tour="export">
+              <DownloadCsvButton areas={areas} weights={weights} />
+            </div>
+            <div data-tour="help" className="flex gap-2">
+              <TourOverlay
                 open={showTutorial}
-                onOpen={() => setShowTutorial(true)}
+                onOpen={startTour}
                 onClose={() => setShowTutorial(false)}
               />
               <AboutModal />

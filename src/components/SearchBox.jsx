@@ -42,7 +42,10 @@ export default function SearchBox({ areas, selectedInfo, onSelect, onBack }) {
   };
 
   return (
-    <div className="absolute left-1/2 top-1/2 z-[1000] w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-80">
+    <div
+      data-tour="search"
+      className="absolute left-1/2 top-1/2 z-[1000] w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-80"
+    >
       <div className="mb-3 rounded-lg bg-white/90 px-4 py-2 text-center shadow-md">
         <p className="font-semibold">{t("search.title")}</p>
         <p className="text-xs text-gray-500">{t("search.subtitle")}</p>

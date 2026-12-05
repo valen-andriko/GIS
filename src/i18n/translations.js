@@ -118,27 +118,33 @@ export const translations = {
       "The weights reflect the authors’ judgment (AHP pairwise comparison). Built-up area, population density and PM2.5 are positively correlated, so they partly measure the same thing: how dense and urbanized an area is.",
     "about.limit7":
       "The map is a first screening tool. Choosing actual planting sites needs a field survey (soil, underground utilities, land permits).",
-    "tutorial.button": "How to use this map",
-    "tutorial.step": "Step {current} of {total}",
-    "tutorial.next": "Next",
-    "tutorial.skip": "Skip",
-    "tutorial.start": "Start exploring",
-    "tutorial.welcome.title": "Welcome to GreenGIS",
-    "tutorial.welcome.text":
-      "This map shows where trees should be planted first in Kota Bandung, so fewer people breathe polluted air. This quick guide takes about 1 minute.",
-    "tutorial.colors.title": "1. Read the colors",
-    "tutorial.colors.text":
-      "Each kecamatan (district) is colored by planting priority. The darker the red, the more urgent it is to plant trees there.",
-    "tutorial.colors.grey": "Grey: too little free land to plant trees",
-    "tutorial.pick.title": "2. Pick a kecamatan",
-    "tutorial.pick.text":
-      "Type a name in the search box, or click a district on the map. A card shows its rank and priority. Press “Detail ...” to see the numbers, then “See calculation” to see how the score was made.",
-    "tutorial.layers.title": "3. Change what you see",
-    "tutorial.layers.text":
-      "Open “Layers & weights”. Pick a layer to look at PM2.5, built-up area or population on its own. Move the sliders to decide which factor matters more. The colors and the ranking update right away.",
-    "tutorial.tools.title": "4. Other buttons",
-    "tutorial.tools.text":
-      "“Reset” brings the map and sliders back to the start. “Download CSV” saves the ranking. “EN / ID” changes the language. The “i” button explains the method and its limits, and the “?” button opens this guide again.",
+
+    "tour.button": "Take the tour",
+    "tour.skip": "Skip tour",
+    "tour.next": "Continue",
+    "tour.finish": "Finish",
+    "tour.intro.title": "Explore the map",
+    "tour.intro.text":
+      "A one-minute tour of the tools that show where trees are needed most in Kota Bandung.",
+    "tour.intro.hint": "Click or tap anywhere to begin",
+    "tour.search.title": "Start with a name",
+    "tour.search.text":
+      "Type a kecamatan to jump straight to it. With nothing typed, the list begins with the districts that need trees most.",
+    "tour.map.title": "Or point at the map",
+    "tour.map.text":
+      "Every district is colored by planting priority. Deeper red means trees are needed sooner. Click one to see its rank and numbers.",
+    "tour.legend.title": "What the colors mean",
+    "tour.legend.text":
+      "This key follows the map. Pick another layer and it switches to the ranges of PM2.5, built-up area or population.",
+    "tour.layers.title": "Make the ranking yours",
+    "tour.layers.text":
+      "Open this panel to view one factor at a time, or drag the weights to decide what matters most. The map updates as you move them. Reset takes everything back to the start.",
+    "tour.export.title": "Take it with you",
+    "tour.export.text":
+      "Download the full district ranking as a CSV file, using the weights you have set.",
+    "tour.help.title": "Come back anytime",
+    "tour.help.text":
+      "“i” explains the method and the limits of the data. “?” plays this tour again. Now go find where Bandung needs trees first.",
   },
 
   id: {
@@ -258,29 +264,34 @@ export const translations = {
       "Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor. Batas {min} ha adalah asumsi, dan peringkat berubah jika batas ini berubah. Kecamatan tanpa satu pun sel yang diberi skor dicantumkan sebagai tidak diberi peringkat.",
     "about.limit6":
       "Bobot mencerminkan penilaian penulis (perbandingan berpasangan AHP). Area terbangun, kepadatan penduduk, dan PM2.5 berkorelasi positif, sehingga sebagian mengukur hal yang sama: seberapa padat dan terurbanisasi suatu area.",
-    "tutorial.button": "Cara memakai peta ini",
-    "tutorial.step": "Langkah {current} dari {total}",
-    "tutorial.next": "Lanjut",
-    "tutorial.skip": "Lewati",
-    "tutorial.start": "Mulai menjelajah",
-    "tutorial.welcome.title": "Selamat datang di GreenGIS",
-    "tutorial.welcome.text":
-      "Peta ini menunjukkan di mana pohon sebaiknya ditanam lebih dulu di Kota Bandung, supaya lebih sedikit orang yang menghirup udara tercemar. Panduan singkat ini hanya sekitar 1 menit.",
-    "tutorial.colors.title": "1. Baca warnanya",
-    "tutorial.colors.text":
-      "Setiap kecamatan diberi warna sesuai prioritas penanaman. Makin merah tua, makin mendesak untuk ditanami pohon.",
-    "tutorial.colors.grey":
-      "Abu-abu: lahan kosong terlalu sedikit untuk ditanami",
-    "tutorial.pick.title": "2. Pilih kecamatan",
-    "tutorial.pick.text":
-      "Ketik nama di kotak pencarian, atau klik kecamatan di peta. Sebuah kartu menampilkan peringkat dan prioritasnya. Tekan “Detail ...” untuk melihat angkanya, lalu “Lihat perhitungan” untuk melihat cara skor dibuat.",
-    "tutorial.layers.title": "3. Ubah tampilan peta",
-    "tutorial.layers.text":
-      "Buka “Lapisan & bobot”. Pilih lapisan untuk melihat PM2.5, area terbangun, atau penduduk secara terpisah. Geser slider untuk menentukan faktor mana yang lebih penting. Warna dan peringkat langsung berubah.",
-    "tutorial.tools.title": "4. Tombol lainnya",
-    "tutorial.tools.text":
-      "“Atur ulang” mengembalikan peta dan slider ke kondisi awal. “Unduh CSV” menyimpan peringkat. “EN / ID” mengganti bahasa. Tombol “i” menjelaskan metode dan keterbatasannya, dan tombol “?” membuka panduan ini lagi.",
     "about.limit7":
       "Peta ini adalah alat penyaringan awal. Menentukan lokasi tanam yang sebenarnya memerlukan survei lapangan (tanah, utilitas bawah tanah, izin lahan).",
+
+    "tour.button": "Ikuti tur",
+    "tour.skip": "Lewati tur",
+    "tour.next": "Lanjut",
+    "tour.finish": "Selesai",
+    "tour.intro.title": "Jelajahi peta",
+    "tour.intro.text":
+      "Tur satu menit untuk mengenal fitur yang menunjukkan di mana pohon paling dibutuhkan di Kota Bandung.",
+    "tour.intro.hint": "Klik atau ketuk di mana saja untuk mulai",
+    "tour.search.title": "Mulai dari nama",
+    "tour.search.text":
+      "Ketik nama kecamatan untuk langsung menuju ke sana. Jika kosong, daftar dimulai dari kecamatan yang paling butuh pohon.",
+    "tour.map.title": "Atau tunjuk di peta",
+    "tour.map.text":
+      "Setiap kecamatan diwarnai sesuai prioritas penanaman. Makin merah tua, makin mendesak untuk ditanami. Klik satu untuk melihat peringkat dan angkanya.",
+    "tour.legend.title": "Arti warnanya",
+    "tour.legend.text":
+      "Keterangan ini mengikuti peta. Pilih lapisan lain dan isinya berganti menjadi rentang PM2.5, area terbangun, atau penduduk.",
+    "tour.layers.title": "Atur peringkat sesuai kebutuhan",
+    "tour.layers.text":
+      "Buka panel ini untuk melihat satu faktor saja, atau geser bobot untuk menentukan mana yang paling penting. Peta berubah saat Anda menggeser. Atur ulang mengembalikan semuanya ke awal.",
+    "tour.export.title": "Bawa hasilnya",
+    "tour.export.text":
+      "Unduh peringkat seluruh kecamatan sebagai file CSV, sesuai bobot yang Anda atur.",
+    "tour.help.title": "Kembali kapan saja",
+    "tour.help.text":
+      "“i” menjelaskan metode dan keterbatasan data. “?” memutar tur ini lagi. Sekarang, temukan di mana Bandung paling butuh pohon.",
   },
 };

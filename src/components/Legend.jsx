@@ -32,6 +32,7 @@ export default function Legend({ layer, ranges, hideOnMobile }) {
 
   return (
     <div
+      data-tour="legend"
       className={`absolute bottom-2 left-2 z-[1000] rounded-lg bg-white p-3 shadow-md sm:bottom-6 sm:left-4 ${
         hideOnMobile ? "hidden sm:block" : ""
       }`}

@@ -11,7 +11,8 @@ function getInitialLang() {
   } catch {
     // storage not available, use the browser language instead
   }
-  return navigator.language?.toLowerCase().startsWith("id") ? "id" : "en";
+
+  return "en"; // English is the default language
 }
 
 export default function LanguageProvider({ children }) {
