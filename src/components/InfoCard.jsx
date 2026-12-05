@@ -1,17 +1,42 @@
+import { useEffect, useRef } from "react";
 import { getColor, getClassKey, MIN_PLANTABLE_HA } from "../utils/score";
 import { useLang } from "../i18n/context";
 import { formatNumber, formatFixed } from "../i18n/format";
 
 const ROWS = ["pm25", "builtup", "pop", "plantable_ha"];
 
-export default function InfoCard({ info, view, onDetail, onBack, onCalc }) {
+export default function InfoCard({
+  info,
+  view,
+  onDetail,
+  onBack,
+  onCalc,
+  onHeightChange,
+}) {
   const { t, locale } = useLang();
+  const ref = useRef(null);
+  const visible = !!info;
+
+  // Tells the page how tall the card is, so the tools on the right can stay above it
+  useEffect(() => {
+    const el = ref.current;
+    if (!visible || !el || !onHeightChange) return;
+    const report = () => onHeightChange(el.offsetHeight);
+    report();
+    const observer = new ResizeObserver(report);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      onHeightChange(0);
+    };
+  }, [visible, onHeightChange]);
+
   if (!info) return null;
   const { score } = info.values;
   const lowSpace = info.lowSpace;
 
   return (
-    <div className="absolute bottom-2 left-2 right-2 z-[1000] max-h-[45vh] overflow-y-auto rounded-lg bg-white p-4 shadow-md sm:bottom-6 sm:left-auto sm:right-4 sm:max-h-none sm:w-72">
+    <div ref={ref} className="absolute bottom-2 left-2 right-2 z-[1000] max-h-[45vh] overflow-y-auto rounded-lg bg-white p-4 shadow-md sm:bottom-6 sm:left-auto sm:right-4 sm:max-h-none sm:w-72">
       {view === "detail" && (
         <div className="mb-2 flex items-center justify-between">
           <button

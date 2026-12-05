@@ -6,6 +6,7 @@ import InfoCard from "./components/InfoCard";
 import LayerPanel from "./components/LayerPanel";
 import AboutModal from "./components/AboutModal";
 import TourOverlay from "./components/TourOverlay";
+import ViewToggle from "./components/ViewToggle";
 import DownloadCsvButton from "./components/DownloadCsvButton";
 import CalcBox from "./components/CalcBox";
 import LanguageSwitch from "./components/LanguageSwitch";
@@ -15,7 +16,7 @@ import {
   DEFAULT_WEIGHTS,
   MIN_PLANTABLE_HA,
 } from "./utils/score";
-import { buildAreas } from "./utils/areas";
+import { buildAreas, getBounds } from "./utils/areas";
 import { supabase } from "./lib/supabase";
 import { useLang } from "./i18n/context";
 
@@ -25,12 +26,14 @@ export default function App() {
   const [error, setError] = useState(null);
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
   const [layer, setLayer] = useState("score");
-  const [selected, setSelected] = useState(null); // null, or { name } of a kecamatan
+  const [selected, setSelected] = useState(null); // null, a kecamatan { type, name } or a cell { type, id }
   const [view, setView] = useState("summary"); // 'summary' or 'detail'
   const [showCalc, setShowCalc] = useState(false);
   const [boundaries, setBoundaries] = useState(null);
+  const [mode, setMode] = useState("kecamatan"); // map view: 'kecamatan' or 'cells'
   const [showTutorial, setShowTutorial] = useState(true); // the tour opens when the page loads
   const [resetCount, setResetCount] = useState(0); // makes the map fly back home on Reset
+  const [cardHeight, setCardHeight] = useState(0); // height of the info card (0 = no card)
 
   // kecamatan boundaries (a static file)
   useEffect(() => {
@@ -69,30 +72,59 @@ export default function App() {
 
   const selectedInfo = useMemo(() => {
     if (!selected || !data) return null;
-    const a = areas.find((area) => area.name === selected.name);
-    if (!a) return null;
+
+    if (selected.type === "kecamatan") {
+      const a = areas.find((area) => area.name === selected.name);
+      if (!a) return null;
+      return {
+        title: a.name,
+        subtitle: a.lowSpace
+          ? t("info.areaSubtitleLowSpace", { min: MIN_PLANTABLE_HA })
+          : t("info.areaSubtitle", {
+              rank: a.rank,
+              total: areas.filter((x) => !x.lowSpace).length,
+              cells: a.cellCount,
+            }),
+        lowSpace: a.lowSpace,
+        bounds: a.bounds,
+        values: a,
+      };
+    }
+
+    // a single cell
+    const f = data.features.find((feat) => feat.properties.id === selected.id);
+    if (!f) return null;
     return {
-      title: a.name,
-      subtitle: a.lowSpace
-        ? t("info.areaSubtitleLowSpace", { min: MIN_PLANTABLE_HA })
-        : t("info.areaSubtitle", {
-            rank: a.rank,
-            total: areas.filter((x) => !x.lowSpace).length,
-            cells: a.cellCount,
-          }),
-      lowSpace: a.lowSpace,
-      bounds: a.bounds,
-      values: a,
+      title: t("info.cellTitle", { id: f.properties.id }),
+      subtitle: t("info.cellSubtitle", { name: f.properties.kecamatan }),
+      lowSpace: !f.properties.eligible,
+      bounds: getBounds([f]),
+      values: f.properties,
     };
   }, [selected, data, areas, t]);
 
   // the map moves when this value changes (a new selection, or a Reset)
   const moveKey = selected
-    ? `kecamatan-${selected.name}`
+    ? `${selected.type}-${selected.name ?? selected.id}`
     : `none-${resetCount}`;
 
   const select = (name) => {
-    setSelected({ name });
+    setSelected({ type: "kecamatan", name });
+    setView("summary");
+    setShowCalc(false);
+  };
+
+  const selectCell = (id) => {
+    setSelected({ type: "cell", id });
+    setView("summary");
+    setShowCalc(false);
+  };
+
+  // Switching between kecamatan and cells clears the selection,
+  // because a kecamatan or a cell from the other view no longer fits.
+  const changeMode = (m) => {
+    setMode(m);
+    setSelected(null);
     setView("summary");
     setShowCalc(false);
   };
@@ -105,6 +137,7 @@ export default function App() {
   // Plays the tour from the start: closes the info card and brings the map
   // back home first, so the search box is there to point at.
   const startTour = () => {
+    setMode("kecamatan"); // the tour points at a kecamatan on the map
     setSelected(null);
     setView("summary");
     setShowCalc(false);
@@ -117,6 +150,7 @@ export default function App() {
   const reset = () => {
     setWeights(DEFAULT_WEIGHTS);
     setLayer("score");
+    setMode("kecamatan");
     setSelected(null);
     setView("summary");
     setShowCalc(false);
@@ -138,9 +172,12 @@ export default function App() {
       {data && (
         <>
           <MapView
+            data={data}
+            mode={mode}
             areas={areas}
             boundaries={boundaries}
             onSelectKecamatan={select}
+            onSelectCell={selectCell}
             selected={selected}
             bounds={selectedInfo ? selectedInfo.bounds : null}
             moveKey={moveKey}
@@ -161,8 +198,16 @@ export default function App() {
             onBack={goHome}
           />
 
-          <div className="absolute right-[10px] top-24 z-[1000] flex flex-col items-end gap-2">
+          {/* The tools on the right never grow into the info card: when space
+              is short, this column scrolls instead. */}
+          <div
+            className="absolute right-[6px] top-[92px] z-[1000] flex flex-col items-end gap-2 overflow-y-auto p-1"
+            style={{
+              maxHeight: `calc(100dvh - ${cardHeight ? cardHeight + 132 : 112}px)`,
+            }}
+          >
             <LanguageSwitch />
+            {boundaries && <ViewToggle mode={mode} onChange={changeMode} />}
             <div data-tour="layers">
               <LayerPanel
                 layer={layer}
@@ -196,6 +241,7 @@ export default function App() {
               setShowCalc(false);
             }}
             onCalc={() => setShowCalc((s) => !s)}
+            onHeightChange={setCardHeight}
           />
 
           {showCalc &&
