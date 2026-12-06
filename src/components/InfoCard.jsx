@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { getColor, getClassKey, MIN_PLANTABLE_HA } from "../utils/score";
+import { getColor, getClassKey, MIN_PLANTABLE_HA, CELL_HA } from "../utils/score";
 import { useLang } from "../i18n/context";
 import { formatNumber, formatFixed } from "../i18n/format";
 
@@ -34,6 +34,9 @@ export default function InfoCard({
   if (!info) return null;
   const { score } = info.values;
   const lowSpace = info.lowSpace;
+
+  // total land the plantable area is measured against: one cell, or all cells of the kecamatan
+  const totalHa = (info.values.totalCells ?? 1) * CELL_HA;
 
   return (
     <div ref={ref} className="absolute bottom-2 left-2 right-2 z-[1000] max-h-[45vh] overflow-y-auto rounded-lg bg-white p-4 shadow-md sm:bottom-6 sm:left-auto sm:right-4 sm:max-h-none sm:w-72">
@@ -95,6 +98,9 @@ export default function InfoCard({
                   {key === "plantable_ha" && info.values.totalCells
                     ? t("info.plantableTotal")
                     : t(`layer.${key}`)}
+                  <span className="block text-[11px] leading-tight text-gray-500">
+                    {t(`source.${key}`)}
+                  </span>
                 </td>
                 <td className="py-1 text-right">
                   {formatNumber(
@@ -103,6 +109,8 @@ export default function InfoCard({
                     key === "plantable_ha" ? 2 : 1,
                   )}{" "}
                   {t(`unit.${key}`)}
+                  {key === "plantable_ha" &&
+                    ` ${t("info.plantableOf", { total: formatNumber(totalHa, locale, 0) })}`}
                 </td>
               </tr>
             ))}

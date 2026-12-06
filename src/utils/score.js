@@ -5,6 +5,8 @@ export const DEFAULT_WEIGHTS = { pm25: 0.1, builtup: 0.64, pop: 0.26 };
 // Cells with less plantable land than this (in hectares) are not scored.
 // One cell is 1 km x 1 km = 100 ha. This threshold is an assumption.
 export const MIN_PLANTABLE_HA = 1;
+// One hexagon cell is about 1 km² = 100 ha (used for the "of … ha" line in the info card).
+export const CELL_HA = 100;
 
 // All layers the user can show on the map (names and units are in src/i18n/translations.js)
 export const LAYERS = [

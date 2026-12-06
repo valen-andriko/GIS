@@ -201,7 +201,7 @@ export default function App() {
           {/* The tools on the right never grow into the info card: when space
               is short, this column scrolls instead. */}
           <div
-            className="absolute right-[6px] top-[92px] z-[1000] flex flex-col items-end gap-2 overflow-y-auto p-1"
+            className="absolute right-[6px] top-[92px] z-[1000] flex flex-col items-end gap-2 overflow-y-auto p-1 [&>*]:shrink-0"
             style={{
               maxHeight: `calc(100dvh - ${cardHeight ? cardHeight + 132 : 112}px)`,
             }}

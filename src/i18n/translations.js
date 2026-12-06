@@ -20,6 +20,7 @@ export const translations = {
     "info.lowSpaceNote":
       "Less than {min} ha of plantable land, so no priority score is given. The need may still be high, but regular planting is hard here. Consider alternatives such as vertical gardens or green roofs.",
     "info.plantableTotal": "Plantable land (total)",
+    "info.plantableOf": "of {total}\u00a0ha",
     "info.priority": "Priority: {label} ({score})",
     "info.detail": "Detail ...",
     "info.calc": "See calculation ›",
@@ -99,7 +100,7 @@ export const translations = {
       "This map shows where trees should be planted first in Kota Bandung to reduce residents’ exposure to air pollution.",
     "about.methodTitle": "Method",
     "about.method":
-      "The city is divided into 1 km × 1 km grid cells. Each cell has three values: PM2.5, built-up area (from land cover), and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). The map shows the average score of the cells inside each kecamatan. A higher score means a higher planting priority. The default weights come from an AHP pairwise comparison by the authors (built-up 64%, population 26%, PM2.5 10%) and can be changed in “Layers & weights”. Cells with less than {min} ha of plantable land are not scored; a kecamatan without any scored cell is shown in grey.",
+      "The city is divided into hexagonal grid cells of about 1 km² (100 ha) each. Each cell has three values: PM2.5, built-up area (from land cover), and population density. Every value is converted to a 0–1 scale, multiplied by a weight, and added up (a weighted overlay). The map shows the average score of the cells inside each kecamatan. A higher score means a higher planting priority. The default weights come from an AHP pairwise comparison by the authors (built-up 64%, population 26%, PM2.5 10%) and can be changed in “Layers & weights”. Cells with less than {min} ha of plantable land are not scored; a kecamatan without any scored cell is shown in grey.",
     "about.dataTitle": "Data",
     "about.data":
       "PM2.5 and land cover (built-up area and plantable land) come from satellite imagery (GHAP, 2022; ESA WorldCover). Plantable land means grassland, cropland and bare or sparsely vegetated land (WorldCover classes 30, 40 and 60); existing tree cover, built-up areas and water are not counted. Population density comes from official 2025 kecamatan-level statistics.",
@@ -118,6 +119,11 @@ export const translations = {
       "The weights reflect the authors’ judgment (AHP pairwise comparison). Built-up area, population density and PM2.5 are positively correlated, so they partly measure the same thing: how dense and urbanized an area is.",
     "about.limit7":
       "The map is a first screening tool. Choosing actual planting sites needs a field survey (soil, underground utilities, land permits).",
+
+    "source.pm25": "GHAP satellite estimate, 2022",
+    "source.builtup": "ESA WorldCover v200, 2021",
+    "source.pop": "Disdukcapil via Open Data Kota Bandung, 2025",
+    "source.plantable_ha": "ESA WorldCover v200, 2021",
 
     "tour.button": "Take the tour",
     "tour.skip": "Skip tour",
@@ -168,6 +174,7 @@ export const translations = {
     "info.lowSpaceNote":
       "Lahan yang bisa ditanami kurang dari {min} ha, sehingga tidak diberi skor prioritas. Kebutuhannya bisa saja tinggi, tetapi penanaman biasa sulit dilakukan di sini. Pertimbangkan alternatif seperti taman vertikal atau atap hijau.",
     "info.plantableTotal": "Lahan tanam (total)",
+    "info.plantableOf": "dari {total}\u00a0ha",
     "info.priority": "Prioritas: {label} ({score})",
     "info.detail": "Detail ...",
     "info.calc": "Lihat perhitungan ›",
@@ -247,7 +254,7 @@ export const translations = {
       "Peta ini menunjukkan di mana pohon sebaiknya ditanam lebih dulu di Kota Bandung untuk mengurangi paparan polusi udara bagi warga.",
     "about.methodTitle": "Metode",
     "about.method":
-      "Kota dibagi menjadi sel-sel grid berukuran 1 km × 1 km. Setiap sel memiliki tiga nilai: PM2.5, area terbangun (dari tutupan lahan), dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Peta menampilkan rata-rata skor sel di dalam tiap kecamatan. Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot awal berasal dari perbandingan berpasangan AHP oleh penulis (area terbangun 64%, penduduk 26%, PM2.5 10%) dan dapat diubah di “Lapisan & bobot”. Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor; kecamatan tanpa satu pun sel yang diberi skor ditampilkan abu-abu.",
+      "Kota dibagi menjadi sel-sel grid heksagon dengan luas sekitar 1 km² (100 ha) per sel. Setiap sel memiliki tiga nilai: PM2.5, area terbangun (dari tutupan lahan), dan kepadatan penduduk. Setiap nilai diubah ke skala 0–1, dikalikan bobot, lalu dijumlahkan (weighted overlay). Peta menampilkan rata-rata skor sel di dalam tiap kecamatan. Skor yang lebih tinggi berarti prioritas penanaman yang lebih tinggi. Bobot awal berasal dari perbandingan berpasangan AHP oleh penulis (area terbangun 64%, penduduk 26%, PM2.5 10%) dan dapat diubah di “Lapisan & bobot”. Sel dengan lahan tanam kurang dari {min} ha tidak diberi skor; kecamatan tanpa satu pun sel yang diberi skor ditampilkan abu-abu.",
     "about.dataTitle": "Data",
     "about.data":
       "PM2.5 dan tutupan lahan (area terbangun dan lahan tanam) berasal dari citra satelit (GHAP, 2022; ESA WorldCover). Lahan tanam adalah padang rumput, lahan pertanian, dan lahan terbuka atau bervegetasi jarang (kelas WorldCover 30, 40, dan 60); tutupan pohon yang sudah ada, area terbangun, dan air tidak dihitung. Kepadatan penduduk berasal dari statistik resmi tingkat kecamatan tahun 2025.",
@@ -266,6 +273,11 @@ export const translations = {
       "Bobot mencerminkan penilaian penulis (perbandingan berpasangan AHP). Area terbangun, kepadatan penduduk, dan PM2.5 berkorelasi positif, sehingga sebagian mengukur hal yang sama: seberapa padat dan terurbanisasi suatu area.",
     "about.limit7":
       "Peta ini adalah alat penyaringan awal. Menentukan lokasi tanam yang sebenarnya memerlukan survei lapangan (tanah, utilitas bawah tanah, izin lahan).",
+
+    "source.pm25": "Estimasi satelit GHAP, 2022",
+    "source.builtup": "ESA WorldCover v200, 2021",
+    "source.pop": "Disdukcapil via Open Data Kota Bandung, 2025",
+    "source.plantable_ha": "ESA WorldCover v200, 2021",
 
     "tour.button": "Ikuti tur",
     "tour.skip": "Lewati tur",
