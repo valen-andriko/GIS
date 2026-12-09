@@ -81,10 +81,10 @@ export default function App() {
         subtitle: a.lowSpace
           ? t("info.areaSubtitleLowSpace", { min: MIN_PLANTABLE_HA })
           : t("info.areaSubtitle", {
-              rank: a.rank,
-              total: areas.filter((x) => !x.lowSpace).length,
-              cells: a.cellCount,
-            }),
+            rank: a.rank,
+            total: areas.filter((x) => !x.lowSpace).length,
+            cells: a.cellCount,
+          }),
         lowSpace: a.lowSpace,
         bounds: a.bounds,
         values: a,
@@ -144,6 +144,19 @@ export default function App() {
     setResetCount((c) => c + 1);
     setShowTutorial(true);
   };
+
+  // Moving one weight slider rescales the other two so the three always add up to 1.
+  const changeWeight = (key, value) =>
+    setWeights((prev) => {
+      const others = Object.keys(prev).filter((k) => k !== key);
+      const rest = 1 - value;
+      const otherSum = others.reduce((sum, k) => sum + prev[k], 0);
+      const next = { ...prev, [key]: value };
+      others.forEach((k) => {
+        next[k] = otherSum > 0 ? (prev[k] / otherSum) * rest : rest / others.length;
+      });
+      return next;
+    });
 
   // Back to the starting state of the map (weights, layer, selection, zoom).
   // The tour is not touched, so it does not open again.
@@ -213,9 +226,7 @@ export default function App() {
                 layer={layer}
                 onLayerChange={setLayer}
                 weights={weights}
-                onWeightChange={(key, value) =>
-                  setWeights((prev) => ({ ...prev, [key]: value }))
-                }
+                onWeightChange={changeWeight}
                 onReset={reset}
               />
             </div>
