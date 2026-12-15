@@ -63,7 +63,7 @@ The live app runs on Vercel, deployed from a fork of this repository. To deploy 
 
 ## Rebuild the data from scratch
 
-`docs/METHOD.md` lists the QGIS steps that produce the hexagon layer. The last step turns the exported layer into the SQL seed:
+`METHOD.md` lists the QGIS steps that produce the hexagon layer. The last step turns the exported layer into the SQL seed:
 
 ```
 python scripts/make_seed_hex.py hex_final.geojson scripts/seed_hex.sql
@@ -83,7 +83,7 @@ src/
   i18n/                 English and Indonesian texts
 public/data/            kecamatan boundaries (GeoJSON)
 scripts/                SQL schema and seed, seed generator
-docs/METHOD.md         data processing and scoring workflow
+METHOD.md         data processing and scoring workflow
 ```
 
 ## Limitations
