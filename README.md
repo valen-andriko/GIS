@@ -23,7 +23,7 @@ Live app: https://live-green-gis.vercel.app
 3. Each criterion is rescaled to 0-1 (lowest scored cell = 0, highest = 1) and combined with the weights: built-up 0.637, population 0.258, PM2.5 0.105 (from an AHP pairwise comparison, consistency ratio 0.033; the app uses the rounded 64/26/10).
 4. A kecamatan's score is the average of its scored hexagons. A kecamatan with no scored hexagon is shown in grey and is not ranked.
 
-The full workflow, including every QGIS step, is in [docs/METHOD.md](docs/METHOD.md).
+The full workflow, including every QGIS step, is in [METHOD.md](METHOD.md).
 
 ## Data sources
 
