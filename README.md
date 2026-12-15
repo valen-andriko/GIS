@@ -83,7 +83,7 @@ src/
   i18n/                 English and Indonesian texts
 public/data/            kecamatan boundaries (GeoJSON)
 scripts/                SQL schema and seed, seed generator
-METHOD.md         data processing and scoring workflow
+METHOD.md               data processing and scoring workflow
 ```
 
 ## Limitations
